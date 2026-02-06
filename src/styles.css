@@ -1,0 +1,109 @@
+/* Teal Accent Theme */
+:root {
+  --bg-dark-1: #0b1220;
+  --bg-dark-2: #071021;
+  --muted: #9ca3af;
+  --accent: #00C2A8;
+  --accent1: #06b6d4;
+  --accent2: #7c3aed;
+  --btn-bright: #ff7a59;
+} 
+
+/* Page background - dark gradient */
+.stApp {
+  background: linear-gradient(135deg, var(--bg-dark-1) 0%, var(--bg-dark-2) 100%);
+  color: #e6eef8;
+}
+
+/* Teal headings */
+h1, h2, h3 {
+  color: var(--accent) !important;
+  text-shadow: 0 2px 8px rgba(0, 194, 168, 0.08);
+} 
+
+/* Compact container tweaks */
+.block-container {
+  padding-top: 72px; /* increased to avoid clipping under Streamlit header */
+  padding-left: 18px;
+  padding-right: 18px;
+  margin-bottom: 8px;
+}
+
+/* Header wrap to ensure visibility above UI chrome */
+.app-header { position: relative; z-index: 10; padding-bottom: 6px }
+
+/* Headings sizing */
+h1 { font-size: 28px !important; margin: 0 0 4px 0 !important }
+h2 { font-size: 20px !important }
+
+
+/* KPI card styles */
+.kpi-card {
+  border-radius: 12px;
+  padding: 14px;
+  color: white;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.6);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  animation: floaty 6s ease-in-out infinite;
+}
+.kpi-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 12px 30px rgba(2,6,23,0.75);
+}
+
+@keyframes floaty {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0px); }
+}
+
+.kpi-title {font-size:12px;color:var(--muted);}
+.kpi-value {font-size:24px;font-weight:700;margin-top:6px}
+.kpi-delta {font-size:12px;margin-top:6px}
+
+/* Bright modern buttons */
+.stButton>button, .stDownloadButton>button {
+  background: linear-gradient(90deg, var(--btn-bright), #ffbd59) !important;
+  color: #111 !important;
+  font-weight: 700;
+  border-radius: 10px !important;
+  padding: 8px 14px !important;
+  box-shadow: 0 6px 18px rgba(255,122,89,0.24);
+}
+.stButton>button:hover, .stDownloadButton>button:hover {
+  transform: translateY(-2px);
+}
+
+/* Small card accents */
+.card-accent {border-radius:10px;padding:10px;background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));}
+
+/* Subtle animated icon */
+.icon-spin {animation: spin 8s linear infinite;}
+@keyframes spin {from {transform: rotate(0deg);} to {transform: rotate(360deg);}}
+
+/* Table tweaks */
+.stDataFrame table {font-size:13px;color:#e6eef8}
+
+/* Dashboard hero */
+.dashboard-hero {display:flex;gap:18px;align-items:stretch;margin-bottom:18px}
+.dashboard-hero .hero-left {flex:2}
+.dashboard-hero .hero-right {flex:1;display:flex;flex-direction:column;gap:12px}
+.hero-card {background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));border-radius:14px;padding:18px;color:#e6eef8;box-shadow:0 10px 30px rgba(2,6,23,0.6)}
+.hero-score {font-size:44px;font-weight:900}
+.risk-badge {display:inline-block;padding:8px 12px;border-radius:10px;font-weight:800;color:#ffffff}
+.risk-high {background: linear-gradient(90deg,#ef4444,#f43f5e)}
+.risk-medium {background: linear-gradient(90deg,#f97316,#f59e0b)}
+.risk-low {background: linear-gradient(90deg,#10b981,#34d399)}
+
+/* stat cards row */
+.stat-row {display:flex;gap:12px;margin-top:12px}
+.stat-card {flex:1;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:10px;padding:12px;text-align:center}
+.stat-card .label {color:var(--muted);font-size:12px}
+.stat-card .value {font-weight:800;font-size:18px;margin-top:6px}
+
+/* compact students table for records page */
+.students-table .name-cell {font-weight:700;color:var(--accent)}
+.students-table .badge {padding:6px 10px;border-radius:8px;color:#fff;font-weight:700}
+.students-table .badge-good {background:#10b981}
+.students-table .badge-fair {background:#f97316}
+.students-table .badge-poor {background:#ef4444}
